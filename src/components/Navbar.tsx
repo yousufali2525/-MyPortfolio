@@ -43,7 +43,7 @@ export const Navbar = () => {
             onClick={closeMenu}
             className="text-xl sm:text-3xl font-extrabold tracking-tight text-[#101010] shrink-0"
           >
-            Yousuf<span className="text-red-500">.</span>
+            Yousuf<span className="text-red-500"> Ali.</span>
           </a>
 
           <ul className="hidden md:flex items-center gap-5 lg:gap-8 text-sm font-semibold text-[#333]">

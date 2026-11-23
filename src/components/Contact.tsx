@@ -1,6 +1,7 @@
+
 import { useState, type FormEvent } from 'react';
 import emailjs from '@emailjs/browser';
-import { ArrowUpRight, Check, Copy } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Phone } from 'lucide-react';
 
 interface ContactForm {
   name: string;
@@ -44,8 +45,14 @@ const WhatsAppIcon = ({ className = 'w-5 h-5' }: { className?: string }) => (
   </svg>
 );
 
+const phones = [
+  { label: '+880 1521-748537', href: 'tel:+8801521748537' },
+  { label: '+880 1716-703925', href: 'tel:+8801716703925' },
+];
+
 export const Contact = () => {
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedPhone, setCopiedPhone] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [isSending, setIsSending] = useState(false);
 
@@ -57,13 +64,30 @@ export const Contact = () => {
 
   const email = 'yousufali025250@gmail.com';
 
-  const handleCopyEmail = async () => {
+  const handleCopy = async (value: string) => {
     try {
-      await navigator.clipboard.writeText(email);
+      await navigator.clipboard.writeText(value);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  const handleCopyEmail = async () => {
+    const success = await handleCopy(email);
+    if (success) {
       setCopiedEmail(true);
       window.setTimeout(() => setCopiedEmail(false), 2000);
-    } catch {
-      setCopiedEmail(false);
+    }
+  };
+
+  const handleCopyPhone = async (phone: string) => {
+    const success = await handleCopy(phone);
+    if (success) {
+      setCopiedPhone(phone);
+      window.setTimeout(() => {
+        setCopiedPhone((current) => current === phone ? null : current);
+      }, 2000);
     }
   };
 
@@ -84,7 +108,6 @@ export const Contact = () => {
 
     if (!serviceId || !templateId || !publicKey) {
       alert('Email service is not configured. Please try again later.');
-      console.error('EmailJS environment variables are missing.');
       return;
     }
 
@@ -114,8 +137,7 @@ export const Contact = () => {
           message: '',
         });
       }, 4000);
-    } catch (error) {
-      console.error('EmailJS Error:', error);
+    } catch {
       alert('Message could not be sent. Please try again.');
     } finally {
       setIsSending(false);
@@ -143,7 +165,7 @@ export const Contact = () => {
           </h2>
 
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-600 sm:text-base lg:text-lg">
-            Have a job, an internship, or a project idea? Send me a message and I will get back to you by email.
+            Have a job, an internship, or a project idea? Send me a message and I will get back to you by email or phone.
           </p>
         </div>
 
@@ -163,26 +185,53 @@ export const Contact = () => {
                 onClick={handleCopyEmail}
                 className="flex min-h-10 self-start items-center gap-2 rounded-full border border-zinc-200 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-zinc-800 shadow-sm transition-all duration-300 hover:border-red-500 hover:bg-red-500 hover:text-white"
               >
-                {copiedEmail ? (
-                  <Check className="h-3.5 w-3.5 text-emerald-500" />
-                ) : (
-                  <Copy className="h-3.5 w-3.5" />
-                )}
+                {copiedEmail ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
                 <span>{copiedEmail ? 'Copied Email' : 'Copy Email'}</span>
               </button>
             </div>
 
+            <div className="rounded-3xl border border-zinc-200 bg-zinc-50 p-5 shadow-sm sm:p-6">
+              <span className="mb-3 block text-xs font-mono font-bold uppercase text-red-500">
+                PHONE
+              </span>
+
+              <div className="space-y-2">
+                {phones.map((phone) => (
+                  <div
+                    key={phone.href}
+                    className="flex min-h-12 items-center justify-between gap-2 rounded-full border border-zinc-200 bg-white px-3 py-2 shadow-sm transition-all hover:border-red-500 sm:px-4"
+                  >
+                    <a
+                      href={phone.href}
+                      className="flex min-w-0 flex-1 items-center gap-2 text-sm font-bold text-[#101010]"
+                    >
+                      <Phone className="h-3.5 w-3.5 shrink-0" />
+                      <span className="truncate font-mono">{phone.label}</span>
+                    </a>
+
+                    <button
+                      type="button"
+                      onClick={() => handleCopyPhone(phone.label)}
+                      aria-label={`Copy ${phone.label}`}
+                      className="flex shrink-0 items-center gap-1.5 rounded-full border border-zinc-200 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-zinc-700 transition-all hover:border-red-500 hover:bg-red-500 hover:text-white"
+                    >
+                      {copiedPhone === phone.label ? (
+                        <Check className="h-3.5 w-3.5 text-emerald-500" />
+                      ) : (
+                        <Copy className="h-3.5 w-3.5" />
+                      )}
+                      <span>{copiedPhone === phone.label ? 'Copied' : 'Copy'}</span>
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+
             <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-3">
-              <a
-                href="https://github.com/yousufali2525"
-                target="_blank"
-                rel="noreferrer"
-                className="group flex min-h-[76px] min-w-0 items-center justify-between gap-3 rounded-2xl border border-zinc-200 bg-zinc-50 p-4 transition-all hover:border-zinc-800 hover:bg-white hover:shadow-md min-[360px]:min-h-[110px] min-[360px]:flex-col min-[360px]:items-stretch"
-                title="GitHub: yousufali2525"
-              >
+              <a href="https://github.com/yousufali2525" target="_blank" rel="noreferrer" className="group flex min-h-[76px] min-w-0 items-center justify-between gap-3 rounded-2xl border border-zinc-200 bg-zinc-50 p-4 transition-all hover:border-zinc-800 hover:bg-white hover:shadow-md min-[360px]:min-h-[110px] min-[360px]:flex-col min-[360px]:items-stretch" title="GitHub: yousufali2525">
                 <div className="flex items-center justify-between">
                   <GithubIcon className="h-5 w-5 shrink-0 text-[#181717] transition-transform group-hover:scale-110" />
-                  <ArrowUpRight className="hidden h-4 w-4 text-zinc-400 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#181717] min-[360px]:block" />
+                  <ArrowUpRight className="hidden h-4 w-4 text-zinc-400 min-[360px]:block" />
                 </div>
                 <div className="min-w-0 min-[360px]:mt-2">
                   <span className="block text-xs font-bold uppercase text-[#101010]">GitHub</span>
@@ -191,16 +240,10 @@ export const Contact = () => {
                 <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-400 min-[360px]:hidden" />
               </a>
 
-              <a
-                href="https://www.linkedin.com/in/yousufali2525/"
-                target="_blank"
-                rel="noreferrer"
-                className="group flex min-h-[76px] min-w-0 items-center justify-between gap-3 rounded-2xl border border-zinc-200 bg-zinc-50 p-4 transition-all hover:border-[#0A66C2] hover:bg-white hover:shadow-md min-[360px]:min-h-[110px] min-[360px]:flex-col min-[360px]:items-stretch"
-                title="LinkedIn: yousufali2525"
-              >
+              <a href="https://www.linkedin.com/in/yousufali2525/" target="_blank" rel="noreferrer" className="group flex min-h-[76px] min-w-0 items-center justify-between gap-3 rounded-2xl border border-zinc-200 bg-zinc-50 p-4 transition-all hover:border-[#0A66C2] hover:bg-white hover:shadow-md min-[360px]:min-h-[110px] min-[360px]:flex-col min-[360px]:items-stretch" title="LinkedIn: yousufali2525">
                 <div className="flex items-center justify-between">
                   <LinkedinIcon className="h-5 w-5 shrink-0 text-[#0A66C2] transition-transform group-hover:scale-110" />
-                  <ArrowUpRight className="hidden h-4 w-4 text-zinc-400 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#0A66C2] min-[360px]:block" />
+                  <ArrowUpRight className="hidden h-4 w-4 text-zinc-400 min-[360px]:block" />
                 </div>
                 <div className="min-w-0 min-[360px]:mt-2">
                   <span className="block text-xs font-bold uppercase text-[#101010]">LinkedIn</span>
@@ -209,16 +252,10 @@ export const Contact = () => {
                 <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-400 min-[360px]:hidden" />
               </a>
 
-              <a
-                href="https://discord.com/users/1520096208691925102"
-                target="_blank"
-                rel="noreferrer"
-                className="group flex min-h-[76px] min-w-0 items-center justify-between gap-3 rounded-2xl border border-zinc-200 bg-zinc-50 p-4 transition-all hover:border-[#5865F2] hover:bg-white hover:shadow-md min-[360px]:min-h-[110px] min-[360px]:flex-col min-[360px]:items-stretch"
-                title="Discord: yousufali2525"
-              >
+              <a href="https://discord.com/users/1520096208691925102" target="_blank" rel="noreferrer" className="group flex min-h-[76px] min-w-0 items-center justify-between gap-3 rounded-2xl border border-zinc-200 bg-zinc-50 p-4 transition-all hover:border-[#5865F2] hover:bg-white hover:shadow-md min-[360px]:min-h-[110px] min-[360px]:flex-col min-[360px]:items-stretch" title="Discord: yousufali2525">
                 <div className="flex items-center justify-between">
                   <DiscordIcon className="h-5 w-5 shrink-0 text-[#5865F2] transition-transform group-hover:scale-110" />
-                  <ArrowUpRight className="hidden h-4 w-4 text-zinc-400 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#5865F2] min-[360px]:block" />
+                  <ArrowUpRight className="hidden h-4 w-4 text-zinc-400 min-[360px]:block" />
                 </div>
                 <div className="min-w-0 min-[360px]:mt-2">
                   <span className="block text-xs font-bold uppercase text-[#101010]">Discord</span>
@@ -227,16 +264,10 @@ export const Contact = () => {
                 <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-400 min-[360px]:hidden" />
               </a>
 
-              <a
-                href="https://www.facebook.com/yousufali25"
-                target="_blank"
-                rel="noreferrer"
-                className="group flex min-h-[76px] min-w-0 items-center justify-between gap-3 rounded-2xl border border-zinc-200 bg-zinc-50 p-4 transition-all hover:border-[#1877F2] hover:bg-white hover:shadow-md min-[360px]:min-h-[110px] min-[360px]:flex-col min-[360px]:items-stretch"
-                title="Facebook: yousufali25"
-              >
+              <a href="https://www.facebook.com/yousufali25" target="_blank" rel="noreferrer" className="group flex min-h-[76px] min-w-0 items-center justify-between gap-3 rounded-2xl border border-zinc-200 bg-zinc-50 p-4 transition-all hover:border-[#1877F2] hover:bg-white hover:shadow-md min-[360px]:min-h-[110px] min-[360px]:flex-col min-[360px]:items-stretch" title="Facebook: yousufali25">
                 <div className="flex items-center justify-between">
                   <FacebookIcon className="h-5 w-5 shrink-0 text-[#1877F2] transition-transform group-hover:scale-110" />
-                  <ArrowUpRight className="hidden h-4 w-4 text-zinc-400 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#1877F2] min-[360px]:block" />
+                  <ArrowUpRight className="hidden h-4 w-4 text-zinc-400 min-[360px]:block" />
                 </div>
                 <div className="min-w-0 min-[360px]:mt-2">
                   <span className="block text-xs font-bold uppercase text-[#101010]">Facebook</span>
@@ -245,16 +276,10 @@ export const Contact = () => {
                 <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-400 min-[360px]:hidden" />
               </a>
 
-              <a
-                href="https://x.com/yousufali2525"
-                target="_blank"
-                rel="noreferrer"
-                className="group flex min-h-[76px] min-w-0 items-center justify-between gap-3 rounded-2xl border border-zinc-200 bg-zinc-50 p-4 transition-all hover:border-zinc-800 hover:bg-white hover:shadow-md min-[360px]:min-h-[110px] min-[360px]:flex-col min-[360px]:items-stretch"
-                title="X: yousufali2525"
-              >
+              <a href="https://x.com/yousufali2525" target="_blank" rel="noreferrer" className="group flex min-h-[76px] min-w-0 items-center justify-between gap-3 rounded-2xl border border-zinc-200 bg-zinc-50 p-4 transition-all hover:border-zinc-800 hover:bg-white hover:shadow-md min-[360px]:min-h-[110px] min-[360px]:flex-col min-[360px]:items-stretch" title="X: yousufali2525">
                 <div className="flex items-center justify-between">
                   <XIcon className="h-5 w-5 shrink-0 text-[#101010] transition-transform group-hover:scale-110" />
-                  <ArrowUpRight className="hidden h-4 w-4 text-zinc-400 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#101010] min-[360px]:block" />
+                  <ArrowUpRight className="hidden h-4 w-4 text-zinc-400 min-[360px]:block" />
                 </div>
                 <div className="min-w-0 min-[360px]:mt-2">
                   <span className="block text-xs font-bold uppercase text-[#101010]">X</span>
@@ -263,16 +288,10 @@ export const Contact = () => {
                 <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-400 min-[360px]:hidden" />
               </a>
 
-              <a
-                href="https://wa.me/8801521748537"
-                target="_blank"
-                rel="noreferrer"
-                className="group flex min-h-[76px] min-w-0 items-center justify-between gap-3 rounded-2xl border border-zinc-200 bg-zinc-50 p-4 transition-all hover:border-[#25D366] hover:bg-white hover:shadow-md min-[360px]:min-h-[110px] min-[360px]:flex-col min-[360px]:items-stretch"
-                title="WhatsApp: +880 1521-748537"
-              >
+              <a href="https://wa.me/8801521748537" target="_blank" rel="noreferrer" className="group flex min-h-[76px] min-w-0 items-center justify-between gap-3 rounded-2xl border border-zinc-200 bg-zinc-50 p-4 transition-all hover:border-[#25D366] hover:bg-white hover:shadow-md min-[360px]:min-h-[110px] min-[360px]:flex-col min-[360px]:items-stretch" title="WhatsApp: +880 1521-748537">
                 <div className="flex items-center justify-between">
                   <WhatsAppIcon className="h-5 w-5 shrink-0 text-[#25D366] transition-transform group-hover:scale-110" />
-                  <ArrowUpRight className="hidden h-4 w-4 text-zinc-400 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#25D366] min-[360px]:block" />
+                  <ArrowUpRight className="hidden h-4 w-4 text-zinc-400 min-[360px]:block" />
                 </div>
                 <div className="min-w-0 min-[360px]:mt-2">
                   <span className="block text-xs font-bold uppercase text-[#101010]">WhatsApp</span>
