@@ -17,20 +17,32 @@ interface Project {
 
 const projectItems: Project[] = [
   {
-    id: 'mentor-lagbe',
+    id: 'pixelmart',
     num: '01',
+    title: 'PixelMart - Digital Product Marketplace',
+    tagline: 'A full-stack multi-vendor digital marketplace where creators can publish and sell digital products while customers can discover, purchase, and securely download digital assets. Features role-based dashboards for Admins, Sellers, and Buyers, secure authentication, product management, payment integration, and AI-powered product recommendations.',
+    category: 'Full-Stack',
+    year: '2026',
+    tags: ['Next.js', 'TypeScript', 'Node.js', 'Express.js', 'MongoDB', 'Better Auth', 'JWT', 'Stripe', 'AI Integration'],
+    image: '/pixelmart.png',
+    link: 'https://pixel-mart-client.vercel.app/',
+    github: '',
+  },
+  {
+    id: 'mentor-lagbe',
+    num: '02',
     title: 'Mentor Lagbe - Mentorship Platform',
     tagline: 'A modern mentorship platform designed to connect learners with mentors and create meaningful learning opportunities through an interactive web experience.',
     category: 'Full-Stack',
     year: '2026',
-    tags: ['Next.js', 'React', 'TypeScript', 'Full-Stack Development'],
+    tags: ['Next.js', 'React', 'JavaScript', 'Full-Stack Development'],
     image: '/mentor-lagbe.png',
     link: 'https://mentor-lagbe-client-rouge.vercel.app/',
     github: '',
   },
   {
     id: 'booknook',
-    num: '02',
+    num: '03',
     title: 'BookNook - Online Bookstore',
     tagline: 'A full-stack online bookstore application built with Next.js, combining frontend and backend development to deliver an interactive book browsing experience with dynamic functionality and data management.',
     category: 'Full-Stack',
@@ -42,7 +54,7 @@ const projectItems: Project[] = [
   },
   {
     id: 'bazar-dor',
-    num: '03',
+    num: '04',
     title: 'Bazar Dor - বাজার দর',
     tagline: 'A Bengali-friendly market price platform designed to help users explore everyday product prices and stay informed about essential grocery, vegetable, fish, and meat prices.',
     category: 'Frontend',
@@ -54,7 +66,7 @@ const projectItems: Project[] = [
   },
   {
     id: 'fitlog',
-    num: '04',
+    num: '05',
     title: 'FitLog - Fitness Tracker',
     tagline: 'A modern fitness tracking application designed to help users explore exercises, discover workout routines, organize fitness activities, and manage their personal workout plans.',
     category: 'Frontend',
@@ -66,7 +78,7 @@ const projectItems: Project[] = [
   },
   {
     id: 'react-b14-a5',
-    num: '05',
+    num: '06',
     title: 'React Dev Stack Builder',
     tagline: 'A modern and responsive developer-focused website designed to showcase development technologies, tools, and project information through a clean interface and smooth user experience.',
     category: 'Frontend',
@@ -78,7 +90,7 @@ const projectItems: Project[] = [
   },
   {
     id: 'devconf',
-    num: '06',
+    num: '07',
     title: 'DevConf 2026',
     tagline: 'A professional developer conference website featuring event information, speakers, schedules, technology tracks, venue details, and registration plans with a modern responsive design.',
     category: 'Frontend',
