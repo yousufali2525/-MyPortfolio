@@ -217,7 +217,7 @@ export const CustomCursor = () => {
   } else if (variant === 'hover' || variant === 'button') {
     circleScale = 1.9;
     dotScale = 0.4;
-    circleInnerClass = 'border border-red-500 bg-red-500/10 backdrop-blur-[1px]';
+    circleInnerClass = 'border border-red-500 bg-red-500/10';
   } else if (variant === 'view') {
     circleScale = 2.4;
     dotScale = 0;
