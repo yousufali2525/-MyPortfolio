@@ -95,17 +95,27 @@ React · TypeScript · Vite · Tailwind CSS · Lucide Icons · Motion · EmailJS
 
 > Generated from `src/components/Projects.tsx`.
 
-### 1. Mentor Lagbe - Mentorship Platform
+### 1. PixelMart - Digital Product Marketplace
+
+A full-stack multi-vendor digital marketplace where creators can publish and sell digital products while customers can discover, purchase, and securely download digital assets. Features role-based dashboards for Admins, Sellers, and Buyers, secure authentication, product management, payment integration, and AI-powered product recommendations.
+
+**Category:** Full-Stack · **Year:** 2026
+
+**Technologies:** Next.js, TypeScript, Node.js, Express.js, MongoDB, Better Auth, JWT, Stripe, AI Integration
+
+- **Live Demo:** [View project](https://pixel-mart-client.vercel.app/)
+
+### 2. Mentor Lagbe - Mentorship Platform
 
 A modern mentorship platform designed to connect learners with mentors and create meaningful learning opportunities through an interactive web experience.
 
 **Category:** Full-Stack · **Year:** 2026
 
-**Technologies:** Next.js, React, TypeScript, Full-Stack Development
+**Technologies:** Next.js, React, JavaScript, Full-Stack Development
 
 - **Live Demo:** [View project](https://mentor-lagbe-client-rouge.vercel.app/)
 
-### 2. BookNook - Online Bookstore
+### 3. BookNook - Online Bookstore
 
 A full-stack online bookstore application built with Next.js, combining frontend and backend development to deliver an interactive book browsing experience with dynamic functionality and data management.
 
@@ -115,7 +125,7 @@ A full-stack online bookstore application built with Next.js, combining frontend
 
 - **Live Demo:** [View project](https://booknook-22-cc8a.vercel.app/)
 
-### 3. Bazar Dor - বাজার দর
+### 4. Bazar Dor - বাজার দর
 
 A Bengali-friendly market price platform designed to help users explore everyday product prices and stay informed about essential grocery, vegetable, fish, and meat prices.
 
@@ -125,7 +135,7 @@ A Bengali-friendly market price platform designed to help users explore everyday
 
 - **Live Demo:** [View project](https://b14-a07-bazar-dor.vercel.app/)
 
-### 4. FitLog - Fitness Tracker
+### 5. FitLog - Fitness Tracker
 
 A modern fitness tracking application designed to help users explore exercises, discover workout routines, organize fitness activities, and manage their personal workout plans.
 
@@ -135,7 +145,7 @@ A modern fitness tracking application designed to help users explore exercises, 
 
 - **Live Demo:** [View project](https://b14-a6-fit-log-mu.vercel.app/)
 
-### 5. React Dev Stack Builder
+### 6. React Dev Stack Builder
 
 A modern and responsive developer-focused website designed to showcase development technologies, tools, and project information through a clean interface and smooth user experience.
 
@@ -145,7 +155,7 @@ A modern and responsive developer-focused website designed to showcase developme
 
 - **Live Demo:** [View project](https://extraordinary-cheesecake-4c5cb4.netlify.app/)
 
-### 6. DevConf 2026
+### 7. DevConf 2026
 
 A professional developer conference website featuring event information, speakers, schedules, technology tracks, venue details, and registration plans with a modern responsive design.
 
